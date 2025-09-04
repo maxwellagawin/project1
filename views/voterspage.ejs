@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voting Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/votersvotespage.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Student Representative Council (SRC) Elections</h1>
+      <div class="view" style="display: flex;flex-direction: row;justify-content: center;">
+
+        <!-- Voting button -->
+        <form >
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <button type="submit" class="toggle-btn active">
+            <i class="fas fa-vote-yea"></i> Voting
+          </button>
+        </form>
+
+        <!-- Results button -->
+        <form action="/votersresults" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname %>">
+          <button type="submit" class="toggle-btn" style="margin-left: 10px;">
+            <i class="fas fa-chart-bar"></i> Results
+          </button>
+        </form>
+
+        <!-- Comments button -->
+        <form action="/voterscomment" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname %>">
+          <button type="submit" class="toggle-btn" style="margin-left: 10px;">
+            <i class="fas fa-comments"></i> Comments
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success / Info Message -->
+    <div style="display: flex;justify-content: center;align-items: center;">
+      <% if (typeof message !== 'undefined' && message) { %>
+        <div class="alert-message"><%= message %></div>
+      <% } %>
+    </div>
+
+    <!-- Voting Section -->
+    <form action="/vote" method="POST">
+      <div class="form">
+        <% scheduletimedbs.forEach(scheduletimedb => { %>
+          <% 
+            // Only show election if it has candidates
+            const electionCandidates = scheduletimedb.CandidatesId
+              .map(id => candidatedbs.find(c => c._id.toString() === id.toString()))
+              .filter(c => c); 
+          %>
+
+          <% if (electionCandidates.length > 0) { %>
+            <div style="margin-top: 40px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+
+              <!-- Election Info -->
+              <h2 class="election-title">Election: <%= scheduletimedb.Name %></h2>
+              <div style="display: flex; flex-direction: row; justify-content: space-between;">
+                <p><strong>Start:</strong> <%= scheduletimedb.Startdate %> @ <%= scheduletimedb.Starttime %></p>
+                <p><strong>To</strong></p>
+                <p><strong>End:</strong> <%= scheduletimedb.Enddate %> @ <%= scheduletimedb.Endtime %></p>
+              </div>
+
+              <!-- Candidates grouped by Section -->
+              <% registersectiondbs.forEach(registersectiondb => {
+                   const candidates = scheduletimedb.CandidatesId
+                     .map(id => candidatedbs.find(c => c._id.toString() === id.toString()))
+                     .filter(candidate => candidate && candidate.Section === registersectiondb.section);
+
+                   if (candidates.length > 0) {
+              %>
+                <div style="margin-top: 20px; background: #e6f7ff; padding: 10px; border-radius: 6px;">
+                  <h3><%= registersectiondb.section %></h3>
+
+                  <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: center;">
+                    <p><strong>Candidate's Image</strong></p>
+                    <p><strong>Candidate's Name</strong></p>
+                    <p><strong>Check to Vote</strong></p>
+                  </div>
+
+                  <% candidates.forEach(candidatedb => { %>
+                    <div class="candidate-card">
+                      <label class="candidate-option"> 
+                        <img src="<%= candidatedb.Image %>" alt="<%= candidatedb.Name %>" class="candidate-img" />
+                        <span class="candidate-name"><%= candidatedb.Name %></span>
+
+                        <!-- Hidden voter + election field -->
+                        <input type="hidden" name="voterId" value="<%= votersId %>">
+                        <input type="hidden" name="votersname" value="<%= votersname %>">
+                        <input type="hidden" name="electionId" value="<%= scheduletimedb._id %>">
+
+                        <!-- Radio Vote Button -->
+                        <input type="radio" 
+                               name="vote_<%= registersectiondb.section %>_<%= scheduletimedb._id %>" 
+                               value="<%= candidatedb._id%>">
+                      </label>
+                    </div>
+                  <% }) %>
+                </div>
+              <% } }) %>
+            </div>
+          <% } else { %>
+            <div style="margin-top: 40px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+              <h2 class="election-title">Election: <%= scheduletimedb.Name %></h2>
+              <p style="color: red; margin-top: 10px;">⚠ No candidates have been added for this election yet.</p>
+            </div>
+          <% } %>
+        <% }) %>
+
+        <button type="submit">Submit Vote</button>
+      </div>
+    </form>
+
+    <!-- Logout Button at Bottom -->
+    <div style="margin-top: 30px; text-align: center;">
+      <form action="/logout" method="POST">
+        <div class="form">
+          <button type="submit" class="toggle-btn logout-btn" 
+                  style="background: #d9534f; color: white; padding: 10px 20px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

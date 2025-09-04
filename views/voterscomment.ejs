@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chat Comments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/votersresults.css" /> <!-- External stylesheet -->
+  <style>
+     body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      display: flex; 
+      flex-direction: column; 
+      height: 100vh; 
+    }
+
+    h1 { 
+      text-align: center; 
+      padding: 10px 0; 
+      color: white; 
+      margin: 0; 
+    }
+
+    .chat-container { 
+      padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  background: #979393;
+      flex: 1; 
+      padding: 10px; 
+      overflow-y: auto; 
+      display: flex; 
+      flex-direction: column-reverse; /* newest messages at the bottom */
+    }
+
+    .message { 
+      max-width: 70%; 
+      padding: 10px 15px; 
+      margin-bottom: 10px; 
+      border-radius: 20px; 
+      word-wrap: break-word; 
+      position: relative; 
+    }
+
+    .message.me { 
+      background-color: #dcf8c6; 
+      align-self: flex-end; 
+      border-bottom-right-radius: 0; 
+    }
+
+    .message.other { 
+      background-color: #fff; 
+      align-self: flex-start; 
+      border-bottom-left-radius: 0; 
+    }
+
+    .message-author { 
+      font-weight: bold; 
+      margin-bottom: 5px; 
+      font-size: 0.9em; 
+    }
+
+    .message-date { 
+      font-size: 0.7em; 
+      color: #555; 
+      margin-top: 5px; 
+      text-align: right; 
+    }
+
+    .comment-form { 
+      display: flex; 
+      padding: 10px; 
+      background: #f0f0f0; 
+    }
+
+    .comment-form input[type="text"] { 
+      flex: 1; 
+      padding: 10px; 
+      border-radius: 20px; 
+      border: 1px solid #ccc; 
+      margin-right: 10px; 
+    }
+
+    .comment-form button { 
+      padding: 10px 20px; 
+      background: #075e54; 
+      color: white; 
+      border: none; 
+      border-radius: 20px; 
+      cursor: pointer; 
+    }
+
+    .comment-form button:hover { 
+      background: #054d46; 
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Chat Comments</h1>
+      <div class="view-toggle">
+       <!-- Voting button -->
+        <form action="/voterspage" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname%>">
+          <button type="submit" class="toggle-btn ">
+            <i class="fas fa-vote-yea"></i> Voting
+          </button>
+        </form>
+
+        <!-- Results button -->
+        <form action="/votersresults" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname%>">
+          <button type="submit" class="toggle-btn " style="margin-left: 10px;">
+            <i class="fas fa-chart-bar"></i> Results
+          </button>
+        </form>
+
+        <!-- Comments button -->
+        <form action="/voterscomment" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname%>">
+          <button type="submit" class="toggle-btn active" style="margin-left: 10px;">
+            <i class="fas fa-comments"></i> Comments
+          </button>
+        </form>
+      </div>
+    </div>
+    <!-- Election Results -->
+    <div class="chat-container" id="chat-container">
+    <% comments.forEach(c => { %>
+      <div class="message <%= c.votersname === votersname ? 'me' : 'other' %>">
+        <div class="message-author"><%= c.votersname %></div>
+        <div class="message-text"><%= c.comment %></div>
+        <div class="message-date"><%= c.datePosted.toLocaleString() %></div>
+      </div>
+    <% }) %>
+  </div>
+
+  <div class="comment-form">
+    <form action="/addcomment" method="POST" style="display: flex; width: 100%;">
+      <input type="hidden" name="votersname" value="<%= votersname %>" />
+      <input type="hidden" name="votersId" value="<%= votersId %>" />
+      
+      <input type="text" name="comment" placeholder="Type a message..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>

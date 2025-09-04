@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/scheduletime.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="con-left">
+            <div class="adminprofile">
+                <div class="name">
+                    <h2 style="color: white;">Voting system</h1>
+                </div>
+                <div class="profile">
+                    <div class="admin-img">
+                        <img src="/icons8-user.gif" alt="" style="width: 50px;height: 90%;">
+                    </div>
+                    <div class="admin-name">
+                        <h3 style="color: white;">SRC EC</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="select">
+                <form id="dashboardForm" action="/SRCEChome" method="POST" style="display:inline;">
+                  <input type="hidden" name="Name" value="<%= Name %>">
+                   <a href="#" onclick="document.getElementById('dashboardForm').submit(); return false;">
+                    <div class="selects" >
+                     <img src="/menu (1).png" alt="" style="width: 20px; margin-left: 15px;">
+                      <p style="margin-left: 10px;">Dashboard</p>             
+                    </div>
+                   </a>
+                 </form>
+
+                <form id="votersForm" action="/ECaddvoter" method="POST" style="display:inline;">
+                  <input type="hidden" name="Name" value="<%= Name %>">
+                   <a href="#" onclick="document.getElementById('votersForm').submit(); return false;">
+                     <div class="selects">
+                      <img src="/administrator.png" alt="" style="width: 20px; margin-left: 15px;">
+                       <p style="margin-left: 10px;">Voters</p>  
+                     </div>
+                   </a>
+                </form>
+
+                <form id="candidatesForm" action="/ECaddcandidate" method="POST" style="display:inline;">
+                  <input type="hidden" name="Name" value="<%= Name %>">
+                   <a href="#" onclick="document.getElementById('candidatesForm').submit(); return false;">
+                    <div class="selects">
+                     <img src="/voters.png" alt="" style="width: 20px; margin-left: 15px;">
+                      <p style="margin-left: 10px;">Candidates</p>  
+                     </div>
+                   </a>
+                </form>
+
+                <form id="commentsForm" action="/ECcomments" method="POST" style="display:inline;">
+                  <input type="hidden" name="Name" value="<%= Name %>">
+                    <a href="#" onclick="document.getElementById('commentsForm').submit(); return false;">
+                      <div class="selects">
+                         <img src="/candidates.png" alt="" style="width: 20px; margin-left: 15px;">
+                           <p style="margin-left: 10px;">Comments</p>  
+                      </div>
+                    </a>
+                </form>
+
+                <form id="registerSectionForm" action="/ECregistersection" method="POST" style="display:inline;">
+                   <input type="hidden" name="Name" value="<%= Name %>">
+                     <a href="#" onclick="document.getElementById('registerSectionForm').submit(); return false;">
+                       <div class="selects">
+                         <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                            <p style="margin-left: 10px;">Electoral Position</p>  
+                       </div>
+                     </a>
+                </form>
+
+                <form id="votersVotedForm" action="/ECvotersvoted" method="POST" style="display:inline;">
+                    <input type="hidden" name="Name" value="<%= Name %>">
+                      <a href="#" onclick="document.getElementById('votersVotedForm').submit(); return false;">
+                         <div class="selects">
+                            <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                                <p style="margin-left: 10px;">Voters Voted</p>  
+                         </div>
+                      </a>
+                </form>
+
+                <form id="scheduleTimeForm" action="/ECscheduletime" method="POST" style="display:inline;">
+                    <input type="hidden" name="Name" value="<%= Name %>">
+                      <a href="#" onclick="document.getElementById('scheduleTimeForm').submit(); return false;">
+                       <div class="selects"style="background-color: rgb(83, 83, 212);">
+                          <img src="/time.png" alt="" style="width: 20px; margin-left: 15px;">
+                             <p style="margin-left: 10px;">Election</p>
+                       </div>
+                      </a>
+                </form>
+
+                <form id="resultsForm" action="/ECresults" method="POST" style="display:inline;">
+                   <input type="hidden" name="Name" value="<%= Name %>">
+                     <a href="#" onclick="document.getElementById('resultsForm').submit(); return false;">
+                        <div class="selects">
+                          <img src="/results.png" alt="" style="width: 20px; margin-left: 15px;">
+                           <p style="margin-left: 10px;">Results</p>
+                        </div>
+                     </a>
+                </form>
+            </div>
+        </div>
+        <div class="con-right">
+            <div class="right-top">
+                <div class="right-top1">
+                    <img src="/menu (1).png" alt="" style="width: 30px; margin-left: 15px;">
+                </div>
+                <div claas="right2-top2" style="display: flex;flex-direction: row; align-items: center;">
+                    <img src="/user.png" alt="" style="width: 30px; height: 40px;">
+                    <h3 style="color: white;margin-left: 10px; margin-right: 20px;">Admin</h3>
+                </div>
+            </div>
+            <div class="right-down">
+                <div class="adminname">
+                    <h1>Election</h1>
+                </div>
+                <div class="admin-form">
+                    <h4 style="padding-left: 40%;">Add Election</h4>
+                    <form action="/ECscheduletimes" method="post">
+                        <div style="width: 90%;">
+                            <div style="display: flex;justify-content: space-between;">
+                                <div style="width: 30%;">
+                                    <h3>Name</h3>
+                                    <input type="hidden" name="Name" value="<%- Name %>">
+                                    <input type="text" placeholder="Name" name="ElectionName" required>
+                                </div>
+                                <div class="dropdown">
+                                    <button style="font-size:20px;margin-top:20px;">Add Candidate</button>
+                                          <div class="dropdown-content">
+                                            <% candidatedbs.forEach(function(candidatedb) { %>
+                                             <label><input type="checkbox" name="Candidates" value="<%- candidatedb._id %>"> 
+                                          <%- candidatedb.Name %>
+                                        </label>
+                                      <% }); %>
+                                    </div>
+                                  </div>
+                                  <div style="width: 30%;">
+                                    <h3>Start Date</h3>
+                                    <input type="date" placeholder="Start date" name="Startdate" required>
+                                </div>
+                               </div> 
+                            <div style="display: flex;justify-content: space-between;">
+                                <div style="width: 30%;">
+                                    <h3>End Date</h3>
+                                    <input type="date" placeholder="End date" name="Enddate" required>
+                                </div>
+                                <div style="width: 30%;">
+                                        <h3>Start Time</h3>
+                                        <input type="time" placeholder="Start Time" name="Starttime" required>
+                                    </div>
+                                    <div style="width: 30%;">
+                                        <h3>End Time</h3>
+                                        <input type="time" placeholder="End Time" name="Endtime" required>
+                                    </div>
+                               </div>
+                        </div>
+                        <div style="width: 20%;display: flex;justify-content: center;align-items: center;">
+                            <button type="submit" style="background-color: rgb(94, 94, 228); width: 50%;margin-right: 10px;"><h3>Add Election</h3></p></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="admin-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;"><h3>Name</h3></th>
+                                <th style="width: 200px;"><h3>Candidates</h3></th>
+                                <th style="width: 200px;"><h3>Start Date</h3></th>
+                                <th style="width: 200px;"><h3>End Date</h3></th>
+                                <th style="width: 200px;"><h3>Start Time</h3></th>
+                                <th style="width: 200px;"><h3>End Time</h3></th>
+                                <th style="width: 200px;"><h3>Edit</h3></th>
+                                <th style="width: 200px;"><h3>Delect</h3></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% scheduletimedbs.forEach(function(scheduletimedb){ %>
+                            <tr>
+                                <td>
+                                    <h2><%- scheduletimedb.Name %></h2>
+                                </td>
+                                <td>
+                                    <h2><ul>
+                                        <% scheduletimedb.CandidatesId.forEach(id => { 
+                                            const candidate = candidatedbs.find(c => c._id.toString() === id.toString());
+                                             if (candidate) { %>
+                                                <li><%= candidate.Name %></li>
+                                        <%   }
+                                        }); %>
+                                        </ul>
+                                    </h2>
+                                </td>
+                                <td>
+                                    <h2><%- scheduletimedb.Startdate %></h2>
+                                </td>
+                                <td>
+                                    <h2><%- scheduletimedb.Enddate %></h2>
+                                </td>
+                                <td>
+                                    <h2><%- scheduletimedb.Starttime %></h2>
+                                </td>
+                                <td>
+                                    <h2><%- scheduletimedb.Endtime %></h2>
+                                </td>
+                                <td>
+                                    <% let popoverId = "popover-" + scheduletimedb._id; %>
+
+                                    <button popovertarget="<%- popoverId %>" style="background-color: blue;">
+                                        <h2>Edit</h2>
+                                    </button>
+                        
+                                    <div id="<%- popoverId %>" class="my-popover"  popover>
+                                        <form action="/ECeditschedule" method="post" class="popover-form">
+                                            <h1>Edit Scheduled-Time</h1>
+                                            <input type="hidden" name="Name" value="<%- Name %>">
+                                            <input type="hidden" name="id" value="<%- scheduletimedb._id %>">
+                                            <h5 style="display: flex;margin-right: 250px;">Name</h5> 
+                                            <input type="text" style="width: 300px;" name="Name" value="<%- scheduletimedb.Name %>">
+                                            <h5 style="display: flex;margin-right: 250px;">Start Date</h5> 
+                                            <input type="date" style="width: 300px;" name="Startdate" value="<%- scheduletimedb.Startdate %>">
+                                            <h5 style="display: flex;margin-right: 250px;">End Date</h5> 
+                                            <input type="date" style="width: 300px;" name="Enddate" value="<%- scheduletimedb.Enddate %>">
+                                            <h5 style="display: flex;margin-right: 250px;">Start Time</h5>
+                                            <input type="time" style="width: 300px;" name="Starttime" value="<%- scheduletimedb.Starttime %>">
+                                            <h5 style="display: flex;margin-right: 250px;">End Time</h5> 
+                                            <input type="time" style="width: 300px;" name="Endtime" value="<%- scheduletimedb.Endtime %>">
+                                            <div>
+                                                <button type="submit" style="width: 100px; background-color: aqua;height: 50px;">Save</button>
+                                            <button type="button" class="close-button" data-popover="<%- popoverId %>" style="width: 100px;height: 50px; background-color: red;">
+                                                Close
+                                            </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </td>
+                                
+                                <td style="width: 200px;">
+                                        <% let popoverId2 = "delete-popover-" + scheduletimedb._id; %>
+                                            <button popovertarget="<%- popoverId2 %>" type="submit"  name="votersId" value="<%- scheduletimedb._id%>" style="background-color: red;"><h2>Remove</h2></button>
+                                            <div id="<%- popoverId2 %>" class="my-popover2"  popover>
+                                        <form action="/ECremoveschedule" method="post" class="popover-form">
+                                            <h1>Delete Voter</h1>
+                                            <input type="hidden" name="id" value="<%- scheduletimedb._id %>">
+                                            <input type="hidden" name="Name" value="<%- Name %>">
+                                            <h1 style="margin-top: 20px;">Are you sure you want to delect this</h1>
+                                            <div style="margin-top: 20px; display: flex;flex-direction: row;height: 50px; justify-content: space-evenly;">
+                                                <button type="submit" style="width: 100px; background-color: aqua;">Yes</button>
+                                            <button type="button" class="close-button" data-popover="<%- popoverId2 %>" style="width: 100px;height: 50px; background-color: red;">
+                                                Close
+                                            </button>
+                                            </div>
+                                        </form>
+                                        </div>
+                                    </td>
+                            </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+        
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".close-button").forEach(button => {
+            button.addEventListener("click", function () {
+                let popoverId = this.getAttribute("data-popover");
+                document.getElementById(popoverId).hidePopover(); // Close the popover
+            });
+        });
+    });
+</script>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voting Results</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/votersresults.css" /> <!-- External stylesheet -->
+  <style>
+    .status-published {
+      color: green;
+      font-weight: bold;
+    }
+    .status-unpublished {
+      color: red;
+      font-weight: bold;
+    }
+    .message-box {
+      background-color: #fff3cd;
+      color: #856404;
+      padding: 12px;
+      border: 1px solid #ffeeba;
+      border-radius: 6px;
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>Election Results</h1>
+      <div class="view-toggle">
+       <!-- Voting button -->
+        <form action="/voterspage" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+          <input type="hidden" name="votersname" value="<%= votersname %>">
+          <button type="submit" class="toggle-btn ">
+            <i class="fas fa-vote-yea"></i> Voting
+          </button>
+        </form>
+
+        <!-- Results button -->
+        <form action="/votersresults" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+           <input type="hidden" name="votersname" value="<%= votersname %>">
+          <button type="submit" class="toggle-btn active" style="margin-left: 10px;">
+            <i class="fas fa-chart-bar"></i> Results
+          </button>
+        </form>
+
+        <!-- Comments button -->
+        <form action="/voterscomment" method="POST" style="display:inline;">
+          <input type="hidden" name="votersId" value="<%= votersId %>">
+           <input type="hidden" name="votersname" value="<%= votersname %>">
+          <button type="submit" class="toggle-btn" style="margin-left: 10px;">
+            <i class="fas fa-comments"></i> Comments
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Election Results -->
+    <div>
+      <% scheduletimedbs.forEach(scheduletimedb => { %>
+        <div style="margin-top: 40px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+          <!-- Election Name -->
+          <h2 class="election-title">Election: <%= scheduletimedb.Name %></h2>
+
+          <!-- Status -->
+          <p class="<%= scheduletimedb.publish ? 'status-published' : 'status-unpublished' %>">
+            Status: <%= scheduletimedb.status %>
+          </p>
+
+          <!-- If not published, show message -->
+          <% if (!scheduletimedb.publish) { %>
+            <div class="message-box">
+              ⚠ Results for this election are not yet published. Please check back later.
+            </div>
+          <% } else { %>
+            <!-- Date & Time -->
+            <div style="display: flex; flex-direction: row; justify-content: space-between;">
+              <p><strong>Start:</strong> <%= scheduletimedb.Startdate %> @ <%= scheduletimedb.Starttime %></p>
+              <p><strong>To</strong></p>
+              <p><strong>End:</strong> <%= scheduletimedb.Enddate %> @ <%= scheduletimedb.Endtime %></p>
+            </div>
+
+            <!-- Sections & Candidates -->
+            <% registersectiondbs.forEach(registersectiondb => {
+                const candidates = scheduletimedb.CandidatesId
+                  .map(id => candidatedbs.find(c => c._id.toString() === id.toString()))
+                  .filter(candidate => candidate && candidate.Section === registersectiondb.section);
+
+                if (candidates.length > 0) {
+                  const maxVotes = Math.max(...candidates.map(c => c.Votes));
+            %>
+              <div class="section-box">
+                <h3><%= registersectiondb.section %></h3>
+
+                <% candidates.forEach(candidate => { %>
+                  <div class="candidate-card">
+                    <div class="candidate-info">
+                      <img src="<%= candidate.Image %>" alt="<%= candidate.Name %>" class="candidate-img" />
+                      <span class="candidate-name <%= candidate.Votes === maxVotes ? 'winner' : '' %>">
+                        <%= candidate.Name %> <%= candidate.Votes === maxVotes ? '✅' : '' %>
+                      </span>
+                    </div>
+                    <div class="vote-count">
+                      <%= candidate.Votes %> vote<%= candidate.Votes !== 1 ? 's' : '' %>
+                    </div>
+                  </div>
+                <% }) %>
+              </div>
+            <% } }) %>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</body>
+</html>

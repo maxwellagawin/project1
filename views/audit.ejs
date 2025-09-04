@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/audit.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="con-left">
+            <div class="adminprofile">
+                <div class="name">
+                    <h2 style="color: white;">Voting system</h1>
+                </div>
+                <div class="profile">
+                    <div class="admin-img">
+                        <img src="/icons8-user.gif" alt="" style="width: 50px;height: 90%;">
+                    </div>
+                    <div class="admin-name">
+                        <h3 style="color: white;">Admin</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="select">
+                <a href="home">
+                    <div class="selects" >
+                        <img src="/menu (1).png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Dashboard</p>             
+                    </div>
+                </a>
+                <a href="adminusers">
+                    <div class="selects">
+                        <img src="/administrator.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">SCR EC/Voters</p>  
+                    </div>
+                </a>
+                <a href="audit">
+                    <div class="selects"style="background-color: rgb(83, 83, 212);">
+                        <img src="/voters.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Audit</p>  
+                    </div>
+                </a>
+                <a href="comments">
+                    <div class="selects">
+                        <img src="/candidates.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Comments</p>  
+                    </div>
+                </a>
+                <a href="/registersection">
+                    <div class="selects">
+                        <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Electoral Position/Candidates</p>  
+                    </div>
+                </a>
+                <a href="votersvoted">
+                    <div class="selects">
+                        <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Voters Voted</p>  
+                    </div>
+                </a>
+                <a href="scheduletime">
+                    <div class="selects">
+                        <img src="/time.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Election</p>
+                    </div>
+                </a>
+                <a href="results">
+                    <div class="selects">
+                        <img src="/results.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Results</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="con-right">
+            <div class="right-top">
+                <div class="right-top1">
+                    <img src="/menu (1).png" alt="" style="width: 30px; margin-left: 15px;">
+                </div>
+                <div claas="right2-top2" style="display: flex;flex-direction: row; align-items: center;">
+                    <img src="/user.png" alt="" style="width: 30px; height: 40px;">
+                    <h3 style="color: white;margin-left: 10px; margin-right: 20px;">Admin</h3>
+                </div>
+            </div>
+            <div class="right-down">
+                <h1>Audit Logs</h1>
+                <form action="/searchaudit" method="GET" style="margin: 20px; text-align: center;">
+                  <input type="text" name="search" placeholder="Search by action, user, or description" style="padding: 8px; width: 300px; font-size: 16px;">
+                  <button type="submit" style="padding: 8px 16px; font-size: 16px;background-color: blue;">Search</button>
+                </form>
+                <div class="table-container">
+                  <table>
+                    <thead>
+                     <tr>
+                       <th>Action</th>
+                       <th>User</th>
+                       <th>Description</th>
+                       <th>Timestamp</th>
+                       </tr>
+                    </thead>
+                <tbody>
+                 <% auditdbs.forEach(function(auditdb) { %>
+                 <tr>
+                   <td><%= auditdb.action %></td>
+                   <td><%= auditdb.user %></td>
+                   <td><%= auditdb.description %></td>
+                   <td><%= new Date(auditdb.timestamp).toLocaleString() %></td>
+                   </tr>
+                <% }) %>
+               </tbody>
+             </table>
+            </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+/* === results.css === */
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding-top: 30px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-size: 32px;
+  color: #222;
+}
+
+.view-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.toggle-btn {
+  background-color: #e0e0e0;
+  color: #333;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn.active {
+  background-color: #007acc;
+  color: white;
+}
+
+.election-title {
+  font-size: 24px;
+  color: #007acc;
+  margin-bottom: 10px;
+}
+
+.section-box {
+  margin-top: 20px;
+  background: #e6f7ff;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.section-box h3 {
+  font-size: 20px;
+  color: #005b99;
+  margin-bottom: 10px;
+}
+
+.candidate-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.candidate-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+.candidate-name {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.winner {
+  color: green;
+  font-weight: bold;
+}
+
+.vote-count {
+  font-weight: 600;
+  color: #444;
+}

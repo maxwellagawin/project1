@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/addvoters.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <div class="con-left">
+            <div class="adminprofile">
+                <div class="name">
+                    <h2 style="color: white;">Voting system</h1>
+                </div>
+                <div class="profile">
+                    <div class="admin-img">
+                        <img src="/icons8-user.gif" alt="" style="width: 50px;height: 90%;">
+                    </div>
+                    <div class="admin-name">
+                        <h3 style="color: white;">Admin</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="select">
+                <a href="home">
+                    <div class="selects">
+                        <img src="/menu (1).png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Dashboard</p>             
+                    </div>
+                </a>
+                <a href="adminusers">
+                    <div class="selects" style="background-color: rgb(83, 83, 212);">
+                        <img src="/administrator.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">SCR EC/Voters</p>  
+                    </div>
+                </a>
+                <a href="audit">
+                    <div class="selects" >
+                        <img src="/voters.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Audit</p>  
+                    </div>
+                </a>
+                <a href="comments">
+                    <div class="selects">
+                        <img src="/candidates.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Comments</p>  
+                    </div>
+                </a>
+                <a href="registersection">
+                    <div class="selects">
+                        <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Electoral Position/Candidates</p>  
+                    </div>
+                </a>
+                <a href="votersvoted">
+                    <div class="selects">
+                        <img src="/register.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Voters Voted</p>  
+                    </div>
+                </a>
+                <a href="scheduletime">
+                    <div class="selects">
+                        <img src="/time.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Election</p>
+                    </div>
+                </a>
+                <a href="results">
+                    <div class="selects">
+                        <img src="/results.png" alt="" style="width: 20px; margin-left: 15px;">
+                        <p style="margin-left: 10px;">Results</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <div class="con-right">
+            <div class="right-top">
+                <div class="right-top1">
+                    <img src="/menu (1).png" alt="" style="width: 30px; margin-left: 15px;">
+                </div>
+                <div claas="right2-top2" style="display: flex;flex-direction: row; align-items: center;">
+                    <img src="/user.png" alt="" style="width: 30px; height: 40px;">
+                    <h3 style="color: white;margin-left: 10px; margin-right: 20px;">Admin</h3>
+                </div>
+            </div>
+                <div class="right-down">
+                    <div class="dashname" style="display: flex;flex-direction: row;justify-content: space-between;">
+                <h1>Voters</h1>
+                <a href="adminusers">
+                <button type="submit" style="background-color: rgb(48, 48, 206); font-size: 16px; color: white; border: none; padding: 8px 16px; border-radius: 5px; cursor: pointer;">
+                 Add SRC EC
+                </button></a>
+                </div>
+                <div class="admin-form">
+                    <h4 style="padding-left: 40%;">Add Voters</h4>
+                    <% if (typeof error !== 'undefined') { %>
+                       <div style="color: red; font-weight: bold;display: flex;justify-content: center;align-items: center;">
+                        <%= error %>
+                          </div>
+                           <% } %>
+                    <form action="/addvoters" method="post">
+                        <div>
+                            <div style="display: flex;flex-direction: row;justify-content: space-between;">
+                                <input type="hidden" name="username" value="<%- username %>">
+                                <div style="width: 30%;">
+                                    <h3 style="margin-left: 10px;">Name</h3>
+                                    <input type="text" placeholder="Name" name="Name" required>
+                                </div>
+                                <div style="width: 30%;">
+                                    <h3 style="margin-left: 10px;">Enrollment Month and Year</h3>
+                                <input type="month" name="Enrollment" required style="margin-left: 10px;">
+                                </div>
+                                <div style="width: 30%;">
+                                    <h3 style="margin-left: 10px;">Graduation Month and Year</h3>
+                                <input type="month" name="Graduation" required style="margin-left: 10px;">
+                                </div>
+                                
+                            </div>
+                            <div style="display: flex;justify-content: space-between;margin-top: 20px;">
+                                
+                                <div style="width: 30%;">
+                                    <h3 style="margin-left: 10px;">Student ID</h3>
+                                <input type="text" placeholder="Username" name="votersusername" required>
+                                </div>
+
+                                <div style="width: 30%;">
+                                    <!-- <h3 style="margin-left: 10px;">Password</h3> -->
+                                <input type="hidden" placeholder="password" name="voterspassword" value="<%- Studentpassword %>" required style="margin-left: 10px;">
+                                </div>
+                                <div style="width: 30%;">
+                                    <!-- <h3 style="margin-left: 10px;">Confirm password</h3> -->
+                                <input type="hidden" placeholder="Confirm password" name="Confirmpassword" value="<%- Studentpassword %>" required style="margin-left: 10px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex;align-items: center;">
+                            <button type="submit" style="background-color: rgb(94, 94, 228);margin-right: 10px;height: 50px;">Add Voters</p></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="admin-list">
+                    <form action="/searchvoters" method="GET" style="margin-top:20px;display: flex;justify-content:right;">
+                       <input type="text" name="query" placeholder="Search">
+                        <button type="submit">Search</button>
+                    </form>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 200px;"><h3>Name</h3></th>
+                                <th style="width: 200px;"><h3>Enrollment Month and Year</h3></th>
+                                <th style="width: 200px;"><h3>Graduation Month and Year</h3></th>
+                                <th style="width: 200px;"><h3>Edit</h3></th>
+                                <th style="width: 200px;"><h3>Delect</h3></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% voterslogindbs.forEach(function(voterslogindb){ %>
+                                <tr>
+                                    <td style="width: 200px;">
+                                        <h3><%- voterslogindb.Name %></h3>
+                                    </td>
+                                    <td style="width: 200px;">
+                                        <h3><%- voterslogindb.Enrollment %></h3>
+                                    </td>
+                                    <td style="width: 200px;">
+                                        <h3><%- voterslogindb.Graduation %></h3>
+                                    </td>
+                                    <td>
+                                    <% let popoverId = "popover-" +  voterslogindb._id; %>
+
+                                    <button popovertarget="<%- popoverId %>" style="background-color: blue;">
+                                        <h2>Edit</h2>
+                                    </button>
+                        
+                                    <div id="<%- popoverId %>" class="my-popover"  popover>
+                                        <form action="/editvoter" method="post" class="popover-form">
+                                            <h1>Edit VOter</h1>
+                                            <input type="hidden" name="username" value="<%- username %>">
+                                            <input type="hidden" name="id" value="<%- voterslogindb._id %>">
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px; ">Name</h3> 
+                                            <input type="text" style="width: 300px;margin-left: 40px;" name="Name" value="<%- voterslogindb.Name %>" required>
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px;">Enrollment Month and Year</h3> 
+                                            <input type="month" style="width: 300px;margin-left: 40px;" name="Enrollment" value="<%- voterslogindb.Enrollment %>"required>
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px;">Graduation Month and Year</h3> 
+                                            <input type="month" style="width: 300px;margin-left: 40px;" name="Graduation" value="<%- voterslogindb.Graduation %>" required>
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px;">Student Id</h3>
+                                            <input type="text" style="width: 300px;margin-left: 40px;" name="votersusername" value="<%- voterslogindb.username %>"required>
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px;"> Create Password</h3> 
+                                            <input type="text" style="width: 300px;margin-left: 40px;" name="password" value="<%- voterslogindb.password %>"required>
+                                            <h3 style="display: flex;margin-left: 40px;margin-top:10px;">Confirm Password</h3> 
+                                            <input type="text" style="width: 300px;margin-left: 40px;" name="Confirmpassword"required>
+                                            <div style="margin-top:20px;">
+                                                <button type="submit" style="width: 100px; background-color: aqua;height: 50px;">Save</button>
+                                            <button type="button" class="close-button" data-popover="<%- popoverId %>" style="width: 100px;height: 50px; background-color: red;">
+                                                Close
+                                            </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </td>
+                                    <td style="width: 200px;">
+                                        <% let popoverId2 = "delete-popover-" +  voterslogindb._id; %>
+                                            <button popovertarget="<%- popoverId2 %>" type="submit"  name="votersId" value="<%- voterslogindb._id%>" style="background-color: red;"><h2>Remove</h2></button>
+                                            <div id="<%- popoverId2 %>" class="my-popover2"  popover>
+                                        <form action="/deletevoter" method="post" class="popover-form">
+                                            <h1>Delete Voter</h1>
+                                            <input type="hidden" name="id" value="<%- voterslogindb._id %>">
+                                            <h1 style="margin-top: 20px;">Are you sure you want to delect this</h1>
+                                            <div style="margin-top: 20px; display: flex;flex-direction: row;height: 50px; justify-content: space-evenly;">
+                                                <button type="submit" style="width: 100px; background-color: aqua;">Yes</button>
+                                            <button type="button" class="close-button" data-popover="<%- popoverId2 %>" style="width: 100px;height: 50px; background-color: red;">
+                                                Close
+                                            </button>
+                                            </div>
+                                        </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                              <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".close-button").forEach(button => {
+            button.addEventListener("click", function () {
+                let popoverId = this.getAttribute("data-popover");
+                document.getElementById(popoverId).hidePopover(); // Close the popover
+            });
+        });
+    });
+
+</script>
+</html>
